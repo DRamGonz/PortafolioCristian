@@ -1,5 +1,8 @@
 import { useState, useEffect, useRef } from "react";
+import { Routes, Route, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import "./pages/PrivacyPolicy.css";
 import {
   Menu,
   X,
@@ -13,12 +16,14 @@ import {
   Star,
   CircleUser,
   Users,
-  Link,
+  Link as LinkIcon,
   Video,
   Award,
   CheckCircle,
   User,
 } from "lucide-react";
+import { FaCut, FaPaintBrush, FaSprayCan, FaChild, FaStar, FaWhatsapp } from "react-icons/fa";
+import { GiBeard, GiComb, GiRazor } from "react-icons/gi";
 import "./App.css";
 
 const navItems = [
@@ -49,42 +54,42 @@ const services = [
     name: "Corte de Cabello",
     description: "Corte profesional con técnicas modernas",
     price: "$25",
-    icon: Scissors,
+    icon: FaCut,
   },
   {
     id: 2,
     name: "Arreglo de Barba",
     description: "Diseño y perfilado de barba",
     price: "$15",
-    icon: Scissors,
+    icon: GiBeard,
   },
   {
     id: 3,
     name: "Corte + Barba",
     description: "Paquete completo de estilizado",
     price: "$35",
-    icon: Scissors,
+    icon: GiComb,
   },
   {
     id: 4,
     name: "Tratamiento Capilar",
     description: "Mascarilla y masaje facial",
     price: "$20",
-    icon: Scissors,
+    icon: FaSprayCan,
   },
   {
     id: 5,
     name: "Coloración",
     description: "Tinte y/decoloración profesional",
     price: "$45",
-    icon: Scissors,
+    icon: FaPaintBrush,
   },
   {
     id: 6,
     name: "Arreglo Infantil",
     description: "Cortes para niños",
     price: "$18",
-    icon: Scissors,
+    icon: FaChild,
   },
 ];
 
@@ -123,14 +128,6 @@ function App() {
   const [scrolled, setScrolled] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
-  const [formErrors, setFormErrors] = useState({});
-  const [formSubmitted, setFormSubmitted] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -188,39 +185,10 @@ function App() {
     );
   };
 
-  const validateForm = () => {
-    const errors = {};
-    if (!formData.name.trim()) errors.name = "El nombre es requerido";
-    if (!formData.email.trim()) {
-      errors.email = "El email es requerido";
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      errors.email = "Email inválido";
-    }
-    if (!formData.message.trim()) errors.message = "El mensaje es requerido";
-    setFormErrors(errors);
-    return Object.keys(errors).length === 0;
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (validateForm()) {
-      setFormSubmitted(true);
-      setTimeout(() => {
-        setFormSubmitted(false);
-        setFormData({ name: "", email: "", phone: "", message: "" });
-      }, 3000);
-    }
-  };
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (formErrors[name]) {
-      setFormErrors((prev) => ({ ...prev, [name]: "" }));
-    }
-  };
-
   return (
+    <Routes>
+      <Route path="/privacidad" element={<PrivacyPolicy />} />
+      <Route path="/" element={
     <div className="app">
       <Header
         scrolled={scrolled}
@@ -250,16 +218,12 @@ function App() {
         setCurrentTestimonial={setCurrentTestimonial}
       />
 
-      <Contact
-        formData={formData}
-        formErrors={formErrors}
-        formSubmitted={formSubmitted}
-        handleInputChange={handleInputChange}
-        handleSubmit={handleSubmit}
-      />
+      <Contact />
 
       <Footer scrollToSection={scrollToSection} />
     </div>
+      } />
+    </Routes>
   );
 }
 
@@ -274,7 +238,7 @@ function Header({
     <header className={`header ${scrolled ? "scrolled" : ""}`}>
       <div className="header-container">
         <div className="logo">
-          <Scissors className="logo-icon" />
+          {/* <GiRazor className="logo-icon" /> */}
           <span>Chris Ramos</span>
         </div>
 
@@ -293,6 +257,8 @@ function Header({
         <button
           className="menu-toggle"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={isMenuOpen}
         >
           {isMenuOpen ? <X /> : <Menu />}
         </button>
@@ -470,10 +436,10 @@ function Gallery({
             </motion.div>
           </AnimatePresence>
 
-          <button className="gallery-nav prev" onClick={prevSlide}>
+          <button className="gallery-nav prev" onClick={prevSlide} aria-label="Imagen anterior">
             <ChevronLeft />
           </button>
-          <button className="gallery-nav next" onClick={nextSlide}>
+          <button className="gallery-nav next" onClick={nextSlide} aria-label="Siguiente imagen">
             <ChevronRight />
           </button>
 
@@ -599,13 +565,7 @@ function Testimonials({
   );
 }
 
-function Contact({
-  formData,
-  formErrors,
-  formSubmitted,
-  handleInputChange,
-  handleSubmit,
-}) {
+function Contact() {
   return (
     <section id="contacto" className="contact">
       <div className="container">
@@ -620,113 +580,29 @@ function Contact({
           <div className="section-divider"></div>
         </motion.div>
 
-        <div className="contact-content">
-          <motion.div
-            className="contact-info"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <h3>Visítanos</h3>
-            <div className="contact-item">
-              {/* <MapPin className="contact-icon" />
-              <div>
-                <span className="contact-label">Dirección</span>
-                <span className="contact-value">Calle Principal 123, Ciudad</span>
-              </div> */}
-            </div>
-            <div className="contact-item">
-              <Phone className="contact-icon" />
-              <div>
-                <span className="contact-label">Teléfono</span>
-                <span className="contact-value">+34 681 199 405</span>
-              </div>
-            </div>
-            <div className="contact-item">
-              <Mail className="contact-icon" />
-              <div>
-                <span className="contact-label">Email</span>
-                <span className="contact-value">cristianmejiasr5@gmail.com</span>
-              </div>
-            </div>
-            <div className="contact-item">
-              <Clock className="contact-icon" />
-              <div>
-                <span className="contact-label">Horario</span>
-                <span className="contact-value">Lun-Sáb: 9:00 - 20:00</span>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="contact-form-wrapper"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            {formSubmitted ? (
-              <div className="form-success">
-                <CheckCircle className="success-icon" />
-                <h3>¡Mensaje Enviado!</h3>
-                <p>Gracias por contactarnos. Te responderemos pronto.</p>
-              </div>
-            ) : (
-              <form className="contact-form" onSubmit={handleSubmit}>
-                <div className="form-group">
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="Nombre completo"
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    className={formErrors.name ? "error" : ""}
-                  />
-                  {formErrors.name && (
-                    <span className="error-message">{formErrors.name}</span>
-                  )}
-                </div>
-                <div className="form-group">
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    className={formErrors.email ? "error" : ""}
-                  />
-                  {formErrors.email && (
-                    <span className="error-message">{formErrors.email}</span>
-                  )}
-                </div>
-                <div className="form-group">
-                  <input
-                    type="tel"
-                    name="phone"
-                    placeholder="Teléfono (opcional)"
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                  />
-                </div>
-                <div className="form-group">
-                  <textarea
-                    name="message"
-                    placeholder="Tu mensaje"
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    className={formErrors.message ? "error" : ""}
-                  />
-                  {formErrors.message && (
-                    <span className="error-message">{formErrors.message}</span>
-                  )}
-                </div>
-                <button type="submit" className="submit-btn">
-                  Enviar Mensaje
-                </button>
-              </form>
-            )}
-          </motion.div>
+        <div className="contact-cards">
+          {[
+            { icon: <Phone />, label: "Teléfono", value: "+34 681 199 405", href: "tel:+34681199405" },
+            { icon: <Mail />, label: "Email", value: "cristianmejiasr5@gmail.com", href: "mailto:cristianmejiasr5@gmail.com" },
+            { icon: <Clock />, label: "Horario", value: "Lun-Sáb: 9:00 - 20:00", href: null },
+            { icon: <FaWhatsapp />, label: "WhatsApp", value: "Escríbenos", href: "https://wa.me/34681199405" },
+          ].map((item, index) => (
+            <motion.a
+              key={index}
+              href={item.href}
+              target={item.href?.startsWith("http") ? "_blank" : undefined}
+              rel={item.href?.startsWith("http") ? "noopener noreferrer" : undefined}
+              className={`contact-card${item.href ? "" : " contact-card-disabled"}`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
+            >
+              <div className="contact-card-icon">{item.icon}</div>
+              <span className="contact-card-label">{item.label}</span>
+              <span className="contact-card-value">{item.value}</span>
+            </motion.a>
+          ))}
         </div>
       </div>
     </section>
@@ -740,7 +616,7 @@ function Footer({ scrollToSection }) {
         <div className="footer-content">
           <div className="footer-brand">
             <div className="logo">
-              <Scissors className="logo-icon" />
+              {/* <GiRazor className="logo-icon" /> */}
               <span>Chris Ramos</span>
             </div>
             <p>Tu estilo, nuestra pasión. Transformando looks desde 2014.</p>
@@ -768,7 +644,7 @@ function Footer({ scrollToSection }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Link />
+                <LinkIcon />
               </a>
               <a
                 href="https://youtube.com"
@@ -788,7 +664,10 @@ function Footer({ scrollToSection }) {
         </div>
 
         <div className="footer-bottom">
-          <p>© 2026 Chris Ramos. Todos los derechos reservados.</p>
+          <div className="footer-copyright">
+            <p>© 2026 Chris Ramos. Todos los derechos reservados.</p>
+          </div>
+          <Link to="/privacidad" className="footer-privacy-link">Política de Privacidad</Link>
           <div class="footer-developed">
             <p class="text-gray-400 text-sm">Desarrollado por:</p>
             <a
