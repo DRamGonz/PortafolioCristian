@@ -17,6 +17,7 @@ import {
   Video,
   Award,
   CheckCircle,
+  User,
 } from "lucide-react";
 import "./App.css";
 
@@ -92,39 +93,27 @@ const aboutImage = "/images/SobreMi";
 const testimonials = [
   {
     id: 1,
-    name: "Carlos Martínez",
-    date: "15/03/2024",
+    name: "Jorge V.",
     rating: 5,
-    text: "El mejor barbero de la ciudad. Siempre estoy encantado con el resultado. El ambiente es increíble y el servicio es impecable.",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80",
+    text: "¡Increíble! Siempre que voy con Chris salgo con un corte perfecto. Se nota que sabe lo que hace y además tiene un trato súper cercano, hace que te sientas cómodo desde el primer minuto.",
   },
   {
     id: 2,
-    name: "Roberto Sánchez",
-    date: "10/03/2024",
+    name: "Alexis",
     rating: 5,
-    text: "Llevo años viniendo y nunca me ha defraudado. highly recommend para quien busque calidad y profesionalismo.",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80",
+    text: "La atención de Chris es de otro nivel. Escucha exactamente lo que quieres y el resultado siempre supera mis expectativas. No solo es un gran barbero, también es muy simpático y amable.",
   },
   {
     id: 3,
-    name: "Miguel Torres",
-    date: "05/03/2024",
+    name: "Edward M.",
     rating: 5,
-    text: "Excelente atención y dedicación. Mi barba nunca ha lucido mejor. El equipo es muy profesional.",
-    image:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80",
+    text: "Me encanta ir con Chris. Siempre me da consejos útiles, se preocupa por los detalles y su trato es impecable. Salgo con un estilo que me hace sentir seguro y con ganas de volver.",
   },
   {
     id: 4,
-    name: "José Luis García",
-    date: "28/02/2024",
+    name: "Diego R.",
     rating: 5,
-    text: "Un experiencia fantástica. El corte fue exactamente lo que quería. Volveré sin duda.",
-    image:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&q=80",
+    text: "Entendió en todo momento lo que quería. Muy profesional y trato muy agradable.",
   },
 ];
 
@@ -345,7 +334,7 @@ function Hero({ scrollToSection }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
         >
-          Más de 10 años de experiencia creando looks únicos y elegantes. Tu
+          Más de 3 años de experiencia creando looks únicos y elegantes. Tu
           imagen es nuestra prioridad.
         </motion.p>
         <motion.button
@@ -414,9 +403,12 @@ function About() {
           >
             <h3>Profesional con Pasión</h3>
             <p>
-              Con más de 3 años de experiencia en el mundo de la barbería, me
-              dedico a transformar la apariencia de cada cliente con atención
-              personalizada y técnicas modernas de corte.
+              Con un año de experiencia, nacido en Tenerife y
+              actualmente en Madrid, a mis 24 años he convertido la
+              barbería en mi forma de expresión. En cada corte
+              busco reflejar estilo, personalidad y detalle, ofreciendo
+              siempre una experiencia única a cada cliente mientras
+              sigo creciendo en este arte.
             </p>
             <p>
               Mi filosofía se basa en escuchar las necesidades de cada persona
@@ -570,10 +562,7 @@ function Testimonials({
               transition={{ duration: 0.5 }}
             >
               <div className="testimonial-image">
-                <img
-                  src={testimonials[currentTestimonial].image}
-                  alt={testimonials[currentTestimonial].name}
-                />
+                <User size={50} />
               </div>
               <div className="testimonial-content">
                 <div className="testimonial-rating">
@@ -589,9 +578,6 @@ function Testimonials({
                 <div className="testimonial-author">
                   <span className="author-name">
                     {testimonials[currentTestimonial].name}
-                  </span>
-                  <span className="author-date">
-                    {testimonials[currentTestimonial].date}
                   </span>
                 </div>
               </div>
@@ -654,14 +640,14 @@ function Contact({
               <Phone className="contact-icon" />
               <div>
                 <span className="contact-label">Teléfono</span>
-                <span className="contact-value">+1 234 567 890</span>
+                <span className="contact-value">+34 681 199 405</span>
               </div>
             </div>
             <div className="contact-item">
               <Mail className="contact-icon" />
               <div>
                 <span className="contact-label">Email</span>
-                <span className="contact-value">contacto@elitebarber.com</span>
+                <span className="contact-value">cristianmejiasr5@gmail.com</span>
               </div>
             </div>
             <div className="contact-item">
@@ -764,7 +750,7 @@ function Footer({ scrollToSection }) {
             <h4>Síguenos</h4>
             <div className="social-icons">
               <a
-                href="https://instagram.com"
+                href="https://instagram.com/@chrisrxmos"
                 target="_blank"
                 rel="noopener noreferrer"
               >

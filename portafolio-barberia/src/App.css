@@ -598,6 +598,13 @@ section {
   width: 100px;
   height: 100px;
   margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  background: var(--primary);
+  color: var(--gold);
 }
 
 .testimonial-image img {
