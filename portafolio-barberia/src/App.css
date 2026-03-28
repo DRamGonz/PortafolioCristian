@@ -433,13 +433,31 @@ section {
 .gallery-slide {
   width: 100%;
   height: 500px;
+  position: relative;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.gallery-slide::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 3px solid var(--gold);
+  border-radius: 20px;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .gallery-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 20px;
+  border-radius: 15px;
+  position: relative;
+  z-index: 0;
 }
 
 .gallery-nav {
@@ -516,12 +534,10 @@ section {
   border-radius: 20px;
   text-align: center;
   transition: all 0.3s ease;
-  border: 1px solid transparent;
 }
 
 .service-card:hover {
   transform: translateY(-10px);
-  border-color: var(--gold);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
 
@@ -839,6 +855,34 @@ section {
   color: var(--accent);
 }
 
+.footer-home {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-home-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-home-btn:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+  color: white;
+}
+
 .social-icons {
   display: flex;
   gap: 15px;
@@ -867,7 +911,9 @@ section {
 }
 
 .footer-bottom {
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding-top: 20px;
   border-top: 1px solid var(--primary);
 }
@@ -875,6 +921,32 @@ section {
 .footer-bottom p {
   color: var(--text-secondary);
   font-size: 0.9rem;
+}
+
+.footer-developed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-developed p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.footer-logo-link {
+  display: flex;
+  align-items: center;
+}
+
+.footer-logo {
+  height: 60px;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.footer-logo:hover {
+  opacity: 1;
 }
 
 /* Responsive */
@@ -890,12 +962,12 @@ section {
   }
 
   .footer-content {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
     gap: 40px;
   }
 
   .footer-brand {
-    grid-column: 1 / -1;
+    grid-column: 1 / 2;
   }
 }
 
