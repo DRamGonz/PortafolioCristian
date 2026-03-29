@@ -35,17 +35,18 @@ const navItems = [
   { id: "contacto", label: "Contacto" },
 ];
 
-const heroImage = "/images/Fondo.jpeg";
+const heroImage = "/chrisramos/images/Fondo.jpeg";
 
-const galleryImages = [  "/images/galleryImages/Galeria.jpeg",
-  "/images/galleryImages/Galeria2.jpeg",
-  "/images/galleryImages/Galeria3.jpeg",
-  "/images/galleryImages/Galeria4.jpeg",
-  "/images/galleryImages/Galeria5.jpeg",
-  "/images/galleryImages/Galeria6.jpeg",
-  "/images/galleryImages/Galeria7.jpeg",
-  "/images/galleryImages/Galeria8.jpeg",
-  "/images/galleryImages/Galeria9.jpeg",
+const galleryImages = [
+  "/chrisramos/images/galleryImages/Galeria.jpeg",
+  "/chrisramos/images/galleryImages/Galeria2.jpeg",
+  "/chrisramos/images/galleryImages/Galeria3.jpeg",
+  "/chrisramos/images/galleryImages/Galeria4.jpeg",
+  "/chrisramos/images/galleryImages/Galeria5.jpeg",
+  "/chrisramos/images/galleryImages/Galeria6.jpeg",
+  "/chrisramos/images/galleryImages/Galeria7.jpeg",
+  "/chrisramos/images/galleryImages/Galeria8.jpeg",
+  "/chrisramos/images/galleryImages/Galeria9.jpeg",
 ];
 
 const services = [
@@ -53,47 +54,47 @@ const services = [
     id: 1,
     name: "Corte de Cabello",
     description: "Corte profesional con técnicas modernas",
-    price: "$25",
+    price: "25 €",
     icon: FaCut,
   },
   {
     id: 2,
     name: "Arreglo de Barba",
     description: "Diseño y perfilado de barba",
-    price: "$15",
+    price: "15 €",
     icon: GiBeard,
   },
   {
     id: 3,
     name: "Corte + Barba",
     description: "Paquete completo de estilizado",
-    price: "$35",
+    price: "35 €",
     icon: GiComb,
   },
   {
     id: 4,
     name: "Tratamiento Capilar",
     description: "Mascarilla y masaje facial",
-    price: "$20",
+    price: "20 €",
     icon: FaSprayCan,
   },
   {
     id: 5,
     name: "Coloración",
     description: "Tinte y/decoloración profesional",
-    price: "$45",
+    price: "45 €",
     icon: FaPaintBrush,
   },
   {
     id: 6,
     name: "Arreglo Infantil",
     description: "Cortes para niños",
-    price: "$18",
+    price: "18 €",
     icon: FaChild,
   },
 ];
 
-const aboutImage = "/images/SobreMi";
+const aboutImage = "/chrisramos/images/SobreMi";
 
 const testimonials = [
   {
@@ -238,7 +239,6 @@ function Header({
     <header className={`header ${scrolled ? "scrolled" : ""}`}>
       <div className="header-container">
         <div className="logo">
-          {/* <GiRazor className="logo-icon" /> */}
           <span>Chris Ramos</span>
         </div>
 
@@ -616,10 +616,9 @@ function Footer({ scrollToSection }) {
         <div className="footer-content">
           <div className="footer-brand">
             <div className="logo">
-              {/* <GiRazor className="logo-icon" /> */}
               <span>Chris Ramos</span>
             </div>
-            <p>Tu estilo, nuestra pasión. Transformando looks desde 2014.</p>
+            <p>Tu estilo, nuestra pasión. Transformando looks desde 2022.</p>
           </div>
 
           <div className="footer-social">
@@ -668,15 +667,15 @@ function Footer({ scrollToSection }) {
             <p>© 2026 Chris Ramos. Todos los derechos reservados.</p>
           </div>
           <Link to="/privacidad" className="footer-privacy-link">Política de Privacidad</Link>
-          <div class="footer-developed">
-            <p class="text-gray-400 text-sm">Desarrollado por:</p>
+          <div className="footer-developed">
+            <p className="text-gray-400 text-sm">Desarrollado por:</p>
             <a
               href="https://drg.codes"
               target="_blank"
               rel="noopener"
-              class="footer-logo-link"
+              className="footer-logo-link"
             >
-              <img src="/images/LogoDesarrollo.png" alt="DRG Codes" class="footer-logo" />
+              <img src="/chrisramos/images/LogoDesarrollo.png" alt="DRG Codes" className="footer-logo" />
             </a>
           </div>
         </div>
